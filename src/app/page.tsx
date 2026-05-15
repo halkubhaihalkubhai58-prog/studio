@@ -67,8 +67,8 @@ export default function Home() {
             delay={0.8}
           />
           <LinkCard
-            name="WHATSAPP CHANNEL"
-            subtitle="UPDATES & SUPPORT"
+            name="WHATSAPP"
+            subtitle="TAP TO MESSAGE"
             url="https://wa.me/918810723992"
             icon={<MessageCircle />}
             delay={1.0}
