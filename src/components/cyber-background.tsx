@@ -33,7 +33,7 @@ export function CyberBackground() {
         this.baseY = y;
         this.size = Math.random() * 2 + 0.5;
         this.density = (Math.random() * 30) + 5;
-        this.color = `rgba(0, 255, 160, ${Math.random() * 0.3 + 0.1})`;
+        this.color = `rgba(255, 0, 50, ${Math.random() * 0.3 + 0.1})`;
       }
 
       draw() {
@@ -88,7 +88,7 @@ export function CyberBackground() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       // Draw neural connections
-      ctx.strokeStyle = 'rgba(0, 255, 160, 0.05)';
+      ctx.strokeStyle = 'rgba(255, 0, 50, 0.05)';
       ctx.lineWidth = 0.5;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i; j < particles.length; j++) {
@@ -130,7 +130,7 @@ export function CyberBackground() {
 
   return (
     <div className="fixed inset-0 z-0 bg-[#010103] overflow-hidden pointer-events-none">
-      {/* Volumetric AI Core Glow */}
+      {/* Volumetric Red Core Glow */}
       <motion.div 
         animate={{ 
           scale: [1, 1.3, 1],
