@@ -41,7 +41,7 @@ export function BioHeader({
           <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-accent/10 to-transparent pointer-events-none" />
           <Image
             src={profileImage?.imageUrl || "https://picsum.photos/seed/shankar-kumar/400/600"}
-            alt={name}
+            alt={profileImage?.description || name}
             width={160}
             height={224}
             className="rounded-2xl object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-1000 brightness-90 group-hover:brightness-110 group-hover:scale-105"

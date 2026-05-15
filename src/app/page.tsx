@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -8,6 +9,7 @@ import { LinkCard } from '@/components/link-card';
 import { CyberBackground } from '@/components/cyber-background';
 import { Toaster } from '@/components/ui/toaster';
 import { BioMetaGenerator } from '@/components/bio-meta-generator';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const TiktokIcon = () => (
   <svg 
@@ -20,13 +22,14 @@ const TiktokIcon = () => (
 );
 
 export default function Home() {
+  const profileData = PlaceHolderImages.find(img => img.id === 'shankar-profile');
+
   return (
     <main className="min-h-screen relative overflow-hidden flex justify-center bg-black">
       <Toaster />
       <div className="scanning-line" />
       <CyberBackground />
       
-      {/* Soft Neural Entrance Glow Effect */}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: [0, 0.2, 0] }}
@@ -45,7 +48,7 @@ export default function Home() {
       >
         <BioHeader 
           name="SHANKAR KUMAR"
-          subtitle="Neural Link Established" 
+          subtitle={profileData?.description || "Neural Link Established"} 
         />
 
         <div className="flex flex-col gap-6 mt-16 w-full relative">
@@ -58,7 +61,7 @@ export default function Home() {
           />
           <LinkCard
             name="TELEGRAM MASSAGE"
-            subtitle="DIRECT ACCESS"
+            subtitle="TAP To MASSAGE"
             url="https://t.me/Davil_8808"
             icon={<Send />}
             delay={0.4}
