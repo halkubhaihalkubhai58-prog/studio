@@ -7,6 +7,8 @@ import { LinkCard } from '@/components/link-card';
 import { BioMetaGenerator } from '@/components/bio-meta-generator';
 import type { GenerateBioDescriptionsOutput } from '@/ai/flows/generate-bio-descriptions';
 import { Toaster } from '@/components/ui/toaster';
+import { CyberBackground } from '@/components/cyber-background';
+import { CinematicLoader } from '@/components/cinematic-loader';
 
 export default function Home() {
   const [aiContent, setAiContent] = useState<GenerateBioDescriptionsOutput | null>(null);
@@ -50,11 +52,9 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen relative bg-[#050505] selection:bg-primary selection:text-black overflow-hidden">
-      {/* Background Layers */}
-      <div className="fixed inset-0 cyber-grid opacity-30 pointer-events-none" />
-      <div className="fixed inset-0 top-glow pointer-events-none" />
-      <div className="fixed inset-0 scanline pointer-events-none" />
+    <main className="min-h-screen relative selection:bg-primary selection:text-black">
+      <CinematicLoader />
+      <CyberBackground />
       
       <Toaster />
 
