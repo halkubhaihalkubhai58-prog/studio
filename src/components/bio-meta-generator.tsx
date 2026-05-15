@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -19,7 +20,7 @@ export function BioMetaGenerator({ onGenerate }: { onGenerate: (data: GenerateBi
         maxSubtitleLength: 40,
         maxDescriptionLength: 50,
         links: [
-          { name: "ANDROID HACKING COURSE", url: "https://your-course-link.com" },
+          { name: "TIKTOK ID", url: "https://www.tiktok.com/@shankarrs57?_r=1&_t=ZS-96OL1scfgPv" },
           { name: "TELEGRAM MASSAGE", url: "https://t.me/Davil_8808" },
           { name: "LINKEDIN", url: "https://linkedin.com/in/shankar" },
           { name: "GMAIL", url: "mailto:sk3255943@gmail.com" },
