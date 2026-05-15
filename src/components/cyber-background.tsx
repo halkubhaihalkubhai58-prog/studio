@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 
 export function CyberBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -13,16 +14,8 @@ export function CyberBackground() {
     if (!ctx) return;
 
     let animationFrameId: number;
-    
-    // Matrix Rain configuration
-    const characters = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
-    const fontSize = 14;
-    let columns: number;
-    let drops: number[] = [];
-
-    // Particles configuration
     let particles: Particle[] = [];
-    const particleCount = 40;
+    const particleCount = 25;
 
     class Particle {
       x: number;
@@ -31,14 +24,16 @@ export function CyberBackground() {
       speedX: number;
       speedY: number;
       opacity: number;
+      hue: number;
 
       constructor() {
         this.x = Math.random() * canvas!.width;
         this.y = Math.random() * canvas!.height;
-        this.size = Math.random() * 1.5 + 0.5;
-        this.speedX = Math.random() * 0.4 - 0.2;
-        this.speedY = Math.random() * 0.4 - 0.2;
-        this.opacity = Math.random() * 0.4 + 0.1;
+        this.size = Math.random() * 2 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.2;
+        this.speedY = (Math.random() - 0.5) * 0.2;
+        this.opacity = Math.random() * 0.3 + 0.1;
+        this.hue = 162;
       }
 
       update() {
@@ -53,9 +48,11 @@ export function CyberBackground() {
 
       draw() {
         if (!ctx) return;
-        ctx.fillStyle = `rgba(0, 229, 160, ${this.opacity})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue}, 100%, 45%, ${this.opacity})`;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = `hsla(${this.hue}, 100%, 45%, 0.5)`;
         ctx.fill();
       }
     }
@@ -63,56 +60,23 @@ export function CyberBackground() {
     const init = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      
-      // Init Matrix
-      columns = Math.floor(canvas.width / fontSize);
-      drops = [];
-      for (let i = 0; i < columns; i++) {
-        drops[i] = Math.random() * -100;
-      }
-
-      // Init Particles
       particles = [];
       for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle());
       }
     };
 
-    let lastTime = 0;
-    const animate = (time: number) => {
-      const deltaTime = time - lastTime;
-      
-      // Clear slightly for matrix trail effect
-      ctx.fillStyle = 'rgba(5, 5, 5, 0.1)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Draw Matrix Rain (Slower speed)
-      if (deltaTime > 33) { // Cap at ~30fps for the matrix effect
-        ctx.fillStyle = 'rgba(0, 229, 160, 0.15)';
-        ctx.font = `${fontSize}px monospace`;
-        for (let i = 0; i < drops.length; i++) {
-          const text = characters.charAt(Math.floor(Math.random() * characters.length));
-          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-            drops[i] = 0;
-          }
-          drops[i]++;
-        }
-        lastTime = time;
-      }
-
-      // Draw Particles
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach(p => {
         p.update();
         p.draw();
       });
-
       animationFrameId = requestAnimationFrame(animate);
     };
 
     init();
-    animate(0);
+    animate();
 
     const handleResize = () => {
       init();
@@ -126,23 +90,38 @@ export function CyberBackground() {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-0 bg-[#050505] overflow-hidden">
-      {/* 3D Moving Grid */}
-      <div className="grid-3d opacity-20 pointer-events-none" />
+    <div className="fixed inset-0 z-0 bg-[#020202] overflow-hidden">
+      {/* Luxury Aurora Lights */}
+      <motion.div 
+        animate={{ 
+          scale: [1, 1.1, 1],
+          opacity: [0.3, 0.4, 0.3],
+          x: [-20, 20, -20],
+          y: [-10, 10, -10]
+        }}
+        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-primary/20 blur-[150px] rounded-full pointer-events-none"
+      />
+      <motion.div 
+        animate={{ 
+          scale: [1.2, 1, 1.2],
+          opacity: [0.2, 0.3, 0.2],
+          x: [20, -20, 20],
+          y: [10, -10, 10]
+        }}
+        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+        className="absolute -bottom-[20%] -right-[10%] w-[70%] h-[70%] bg-primary/10 blur-[180px] rounded-full pointer-events-none"
+      />
+
+      {/* Bokeh Canvas Layer */}
+      <canvas ref={canvasRef} className="absolute inset-0 opacity-60 mix-blend-screen pointer-events-none" />
       
-      {/* Matrix Canvas Layer */}
-      <canvas ref={canvasRef} className="absolute inset-0 opacity-40 mix-blend-screen" />
+      {/* Premium Texture & Depth */}
+      <div className="absolute inset-0 bg-aurora-bg pointer-events-none" />
+      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] pointer-events-none mix-blend-overlay" />
       
-      {/* Gradient Glows */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(0,229,160,0.15)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(0,229,160,0.05)_0%,transparent_50%)] pointer-events-none" />
-      
-      {/* Cinematic Overlays */}
-      <div className="absolute inset-0 cyber-vignette pointer-events-none" />
-      <div className="scanline pointer-events-none" />
-      
-      {/* Noise Texture */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      {/* Vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.6)_100%)] pointer-events-none" />
     </div>
   );
 }

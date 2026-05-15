@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --background: 160 100% 2%;
+    --background: 160 100% 1%;
     --foreground: 0 0% 100%;
-    --card: 160 100% 4%;
+    --card: 160 100% 3%;
     --card-foreground: 0 0% 100%;
     --popover: 160 100% 2%;
     --popover-foreground: 0 0% 100%;
@@ -16,14 +16,14 @@
     --secondary-foreground: 0 0% 100%;
     --muted: 160 40% 8%;
     --muted-foreground: 160 20% 60%;
-    --accent: 162 100% 45%;
+    --accent: 162 100% 48%;
     --accent-foreground: 162 100% 5%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 160 100% 15%;
-    --input: 160 100% 12%;
+    --border: 162 100% 15%;
+    --input: 162 100% 12%;
     --ring: 162 100% 45%;
-    --radius: 1rem;
+    --radius: 1.5rem;
   }
 }
 
@@ -41,66 +41,57 @@
 }
 
 @layer utilities {
-  .neon-glow {
-    text-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.3);
+  .premium-glow {
+    text-shadow: 0 0 15px hsl(var(--primary) / 0.4);
   }
   
   .glass-card {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.5)];
+    @apply bg-white/[0.01] backdrop-blur-[32px] border border-white/[0.08] shadow-[0_32px_64px_-15px_rgba(0,0,0,0.8)];
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
   }
 
-  .cyber-vignette {
-    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+  .aurora-bg {
+    background: radial-gradient(circle at 50% -20%, rgba(0, 229, 160, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 0% 100%, rgba(0, 229, 160, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(0, 229, 160, 0.05) 0%, transparent 40%);
   }
 
-  .matrix-fade {
-    background: linear-gradient(to bottom, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 1) 100%);
+  .shimmer {
+    position: relative;
+    overflow: hidden;
   }
-
-  .grid-3d {
-    background-image: 
-      linear-gradient(to right, rgba(0, 229, 160, 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 229, 160, 0.1) 1px, transparent 1px);
-    background-size: 50px 50px;
-    transform: perspective(500px) rotateX(60deg);
-    transform-origin: top;
-    height: 200%;
-    width: 200%;
+  
+  .shimmer::after {
+    content: '';
     position: absolute;
-    top: 0;
+    top: -50%;
     left: -50%;
-    animation: grid-scroll-3d 30s linear infinite;
-  }
-
-  .scanline {
-    width: 100%;
-    height: 100px;
-    z-index: 50;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 229, 160, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
-    position: fixed;
-    top: -100px;
-    left: 0;
-    animation: scanline-move 8s linear infinite;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.03) 45%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 55%,
+      transparent 100%
+    );
+    transform: rotate(25deg);
+    animation: shimmer-effect 6s infinite linear;
     pointer-events: none;
   }
 }
 
-@keyframes grid-scroll-3d {
-  0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
-  100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+@keyframes shimmer-effect {
+  0% { transform: translate(-100%, -100%) rotate(25deg); }
+  100% { transform: translate(100%, 100%) rotate(25deg); }
 }
 
-@keyframes scanline-move {
-  0% { top: -100px; }
-  100% { top: 100vh; }
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.05); }
 }
 
-@keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.05); opacity: 0.8; }
-  100% { transform: scale(1); opacity: 0.5; }
-}
-
-.animate-pulse-ring {
-  animation: pulse-ring 3s infinite ease-in-out;
+.animate-pulse-soft {
+  animation: pulse-soft 8s infinite ease-in-out;
 }
