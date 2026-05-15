@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Send, Instagram, Youtube, Globe, Disc } from 'lucide-react';
+import { Send, Instagram, Youtube, MessageCircle, Disc } from 'lucide-react';
 import { CyberBackground } from '@/components/cyber-background';
 import { CinematicLoader } from '@/components/cinematic-loader';
 import { BioHeader } from '@/components/bio-header';
@@ -37,11 +37,11 @@ export default function Home() {
       color: '#FF0000' 
     },
     { 
-      id: 'web',
-      name: 'Website', 
-      url: 'https://shankar.creates.in', 
-      icon: <Globe size={24} />, 
-      color: 'hsl(var(--primary))' 
+      id: 'whatsapp',
+      name: 'Whatsapp', 
+      url: 'https://wa.me/shankarcreates', 
+      icon: <MessageCircle size={24} />, 
+      color: '#25D366' 
     },
     { 
       id: 'discord',
