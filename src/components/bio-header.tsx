@@ -9,73 +9,67 @@ interface BioHeaderProps {
   subtitle?: string;
 }
 
-export function BioHeader({ subtitle = "LUXURY AI INTERFACE" }: BioHeaderProps) {
+export function BioHeader({ subtitle = "LUXURY DIGITAL PORTFOLIO" }: BioHeaderProps) {
   const profileImg = PlaceHolderImages.find(img => img.id === 'profile-logo');
 
   return (
-    <div className="flex flex-col items-center text-center space-y-12">
+    <div className="flex flex-col items-center text-center space-y-16">
       <div className="relative animate-float-luxury">
-        {/* Volumetric Emerald Core */}
+        {/* Volumetric Emerald Aura */}
         <motion.div 
           animate={{ 
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
+            scale: [1, 1.3, 1],
+            opacity: [0.15, 0.3, 0.15],
           }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary/10 blur-[100px] rounded-full -z-10" 
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/20 blur-[120px] rounded-full -z-10" 
         />
         
-        {/* Soft Ambient Ring */}
-        <motion.div 
-          animate={{ rotate: 360 }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="absolute -inset-4 rounded-full border-[1px] border-white/5" 
-        />
-        
+        {/* Minimal Crystal Frame */}
         <motion.div
-          initial={{ scale: 0.8, opacity: 0, filter: "blur(30px)" }}
+          initial={{ scale: 0.9, opacity: 0, filter: "blur(40px)" }}
           animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
           transition={{ 
-            duration: 2.5,
+            duration: 3,
             ease: [0.16, 1, 0.3, 1]
           }}
-          className="relative w-28 h-28 rounded-full border border-white/10 overflow-hidden bg-black/40 backdrop-blur-3xl shadow-[0_40px_80px_rgba(0,0,0,0.9)]"
+          className="relative w-32 h-32 rounded-full border border-white/[0.08] overflow-hidden bg-white/[0.02] backdrop-blur-3xl shadow-[0_50px_100px_rgba(0,0,0,0.9)]"
         >
           <Image
             src={profileImg?.imageUrl || "https://picsum.photos/seed/shankar-hacker/400/400"}
             alt="Shankar Kumar"
-            width={112}
-            height={112}
-            className="object-cover w-full h-full scale-105 hover:scale-115 transition-transform duration-[3s]"
+            width={128}
+            height={128}
+            className="object-cover w-full h-full scale-105 transition-transform duration-[5s] hover:scale-110"
             data-ai-hint="luxury portrait"
           />
-          {/* Subtle lighting shine */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-primary/5 pointer-events-none" />
+          {/* Soft environmental reflection */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-white/5 via-transparent to-primary/5 pointer-events-none" />
         </motion.div>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-8">
         <motion.h1 
-          initial={{ opacity: 0, y: 30, letterSpacing: "12px" }}
-          animate={{ opacity: 1, y: 0, letterSpacing: "4px" }}
-          transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl font-bold text-white uppercase tracking-[0.2em] emerald-glow"
+          initial={{ opacity: 0, y: 40, letterSpacing: "20px" }}
+          animate={{ opacity: 1, y: 0, letterSpacing: "8px" }}
+          transition={{ duration: 3, ease: [0.16, 1, 0.3, 1] }}
+          className="text-4xl font-bold text-white uppercase tracking-[0.4em] emerald-glow"
         >
           SHANKAR KUMAR
         </motion.h1>
         
         <motion.div
           initial={{ width: 0, opacity: 0 }}
-          animate={{ width: 40, opacity: 1 }}
-          transition={{ delay: 1.5, duration: 2.5 }}
-          className="h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent mx-auto"
+          animate={{ width: 60, opacity: 1 }}
+          transition={{ delay: 2, duration: 3 }}
+          className="h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent mx-auto"
         />
 
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 2.5 }}
-          className="text-[11px] font-semibold text-white/40 tracking-[0.4em] uppercase"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 2.5, duration: 3 }}
+          className="text-[12px] font-semibold text-white/30 tracking-[0.6em] uppercase"
         >
           {subtitle}
         </motion.p>
