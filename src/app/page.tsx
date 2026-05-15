@@ -16,60 +16,60 @@ export default function Home() {
   const links = [
     { 
       id: 'course',
-      name: 'Android Hacking Elite', 
-      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('COURSE'))?.description || "Initialize Advanced Training",
+      name: 'Android Hacking Full Course', 
+      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('COURSE'))?.description || "Buy Now",
       url: 'https://your-course-link.com', 
       icon: <Smartphone />, 
     },
     { 
       id: 'tg',
-      name: 'Secure Telegram', 
-      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('TELEGRAM'))?.description || "Neural Data Stream",
-      url: 'https://t.me/YOUR_CHANNEL', 
+      name: 'Telegram Channel', 
+      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('TELEGRAM'))?.description || "Join for free tips",
+      url: 'https://t.me/shankarcreates', 
       icon: <Send />, 
     },
     { 
       id: 'li',
-      name: 'Global Network', 
-      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('LINKEDIN'))?.description || "Sync Professional Nodes",
-      url: 'https://linkedin.com/in/YOUR_ID', 
+      name: 'LinkedIn', 
+      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('LINKEDIN'))?.description || "Connect professionally",
+      url: 'https://linkedin.com/in/shankar', 
       icon: <Linkedin />, 
     },
     { 
       id: 'wa',
-      name: 'Direct Uplink', 
-      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('WHATSAPP'))?.description || "Priority Response Protocol",
-      url: 'https://wa.me/91XXXXXXXXXX', 
+      name: 'WhatsApp Channel', 
+      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('WHATSAPP'))?.description || "Updates & support",
+      url: 'https://wa.me/91', 
       icon: <MessageCircle />, 
     },
     { 
       id: 'tw',
-      name: 'Intelligence Feed', 
-      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('TWITTER'))?.description || "Global Signal Monitoring",
-      url: 'https://twitter.com/YOUR_ID', 
+      name: 'Twitter Feed', 
+      subtitle: aiContent?.linkDescriptions.find(d => d.name.includes('TWITTER'))?.description || "Global signal monitoring",
+      url: 'https://twitter.com/shankar', 
       icon: <Twitter />, 
     },
   ];
 
   return (
-    <main className="min-h-screen relative overflow-hidden flex justify-center bg-[#010103]">
+    <main className="min-h-screen relative overflow-hidden flex justify-center bg-black">
       <CyberBackground />
       <Toaster />
 
-      {/* Atmospheric Reveal Layers */}
+      {/* Cinematic Content Reveal */}
       <AnimatePresence mode="wait">
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9, filter: "blur(20px)" }}
+          initial={{ opacity: 0, scale: 0.95, filter: "blur(40px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ 
-            duration: 2.5, 
+            duration: 3, 
             ease: [0.16, 1, 0.3, 1]
           }}
-          className="relative z-10 w-full max-w-[500px] px-6 pt-24 pb-32"
+          className="relative z-10 w-full max-w-[480px] px-6 pt-28 pb-32"
         >
-          <BioHeader subtitle={aiContent?.subtitle || "AI ARCHITECT & SECURITY ADVISOR"} />
+          <BioHeader subtitle={aiContent?.subtitle || "Explore Our Links"} />
 
-          <div className="flex flex-col gap-8 mt-20">
+          <div className="flex flex-col gap-10 mt-24">
             {links.map((link, index) => (
               <LinkCard
                 key={link.id}
@@ -77,7 +77,7 @@ export default function Home() {
                 subtitle={link.subtitle}
                 url={link.url}
                 icon={link.icon}
-                delay={1 + index * 0.15}
+                delay={1.5 + index * 0.2}
               />
             ))}
           </div>
@@ -85,27 +85,27 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 2.5, duration: 2 }}
+            transition={{ delay: 3, duration: 2.5 }}
           >
             <BioMetaGenerator onGenerate={(data) => setAiContent(data)} />
           </motion.div>
 
-          <footer className="mt-40 text-center">
+          <footer className="mt-48 text-center pb-20">
             <motion.p 
               initial={{ opacity: 0 }}
-              animate={{ opacity: 0.3 }}
-              transition={{ delay: 3, duration: 2 }}
-              className="text-[10px] text-white font-bold tracking-[0.8em] uppercase"
+              animate={{ opacity: 0.25 }}
+              transition={{ delay: 4, duration: 3 }}
+              className="text-[10px] text-white font-medium tracking-[0.8em] uppercase"
             >
-              System Origin: Shankar Kumar | 2050
+              © Shankar Kumar | Digital Portfolio
             </motion.p>
           </footer>
         </motion.div>
       </AnimatePresence>
       
-      {/* Dynamic Depth FX */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_30%,transparent_0%,rgba(1,1,3,0.9)_100%)] z-20" />
-      <div className="fixed inset-0 pointer-events-none bg-gradient-to-t from-[#010103] via-transparent to-transparent z-20 h-40 bottom-0" />
+      {/* Cinematic Depth Overlays */}
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_30%,transparent_0%,rgba(0,0,0,0.95)_100%)] z-20" />
+      <div className="fixed inset-0 pointer-events-none bg-gradient-to-t from-black via-transparent to-transparent z-20 h-60 bottom-0" />
     </main>
   );
 }

@@ -16,8 +16,8 @@ export function LinkCard({ name, subtitle, url, icon, delay = 0 }: LinkCardProps
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [10, -10]), { stiffness: 100, damping: 30 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-10, 10]), { stiffness: 100, damping: 30 });
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [12, -12]), { stiffness: 90, damping: 25 });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-12, 12]), { stiffness: 90, damping: 25 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -32,10 +32,10 @@ export function LinkCard({ name, subtitle, url, icon, delay = 0 }: LinkCardProps
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40, scale: 0.95 }}
+      initial={{ opacity: 0, y: 50, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ 
-        duration: 1.5, 
+        duration: 2, 
         delay: delay,
         ease: [0.16, 1, 0.3, 1]
       }}
@@ -48,37 +48,37 @@ export function LinkCard({ name, subtitle, url, icon, delay = 0 }: LinkCardProps
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        className="group relative block w-full holographic-shimmer"
+        whileHover={{ scale: 1.01 }}
+        whileTap={{ scale: 0.99 }}
+        className="group relative block w-full silver-reflection"
       >
-        <div className="ai-glass p-5 rounded-[2.5rem] flex items-center justify-between transition-all duration-1000 group-hover:border-primary/40">
-          <div className="flex items-center gap-6 flex-1" style={{ transform: "translateZ(50px)" }}>
-            {/* Holographic Icon Hub */}
-            <div className="w-16 h-16 flex items-center justify-center rounded-3xl bg-white/[0.02] text-primary relative overflow-hidden transition-all duration-700 group-hover:bg-primary group-hover:text-black group-hover:shadow-[0_0_30px_rgba(255,0,50,0.4)]">
-              {React.cloneElement(icon as React.ReactElement, { size: 28, strokeWidth: 1.2 })}
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+        <div className="luxury-glass p-6 rounded-[2.5rem] flex items-center justify-between transition-all duration-1000 group-hover:border-primary/20">
+          <div className="flex items-center gap-7 flex-1" style={{ transform: "translateZ(60px)" }}>
+            {/* Minimal Icon Core */}
+            <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/[0.02] text-accent/40 relative overflow-hidden transition-all duration-700 group-hover:text-primary group-hover:bg-white/[0.05]">
+              {React.cloneElement(icon as React.ReactElement, { size: 24, strokeWidth: 1 })}
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
             
             {/* Text Identity */}
             <div className="flex flex-col text-left">
-              <span className="text-[18px] font-bold tracking-[0.05em] text-white/90 group-hover:text-white transition-colors duration-700">
+              <span className="text-[17px] font-semibold tracking-[0.02em] text-white/90 group-hover:text-white transition-colors duration-700">
                 {name}
               </span>
-              <span className="text-[12px] text-white/40 font-semibold tracking-[0.2em] uppercase mt-0.5 group-hover:text-primary transition-colors duration-700">
+              <span className="text-[11px] text-white/30 font-medium tracking-[0.15em] uppercase mt-1 group-hover:text-primary/60 transition-colors duration-700">
                 {subtitle}
               </span>
             </div>
           </div>
 
-          {/* AI Navigation Indicator */}
-          <div className="w-10 h-10 flex items-center justify-center text-white/10 group-hover:text-primary transition-all duration-700 group-hover:translate-x-2" style={{ transform: "translateZ(30px)" }}>
-            <ChevronRight size={22} strokeWidth={1} />
+          {/* Navigation Indicator */}
+          <div className="w-10 h-10 flex items-center justify-center text-white/10 group-hover:text-primary transition-all duration-700 group-hover:translate-x-1" style={{ transform: "translateZ(40px)" }}>
+            <ChevronRight size={20} strokeWidth={1} />
           </div>
         </div>
         
-        {/* Ambient Light Spill */}
-        <div className="absolute -inset-4 bg-primary/5 blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10 rounded-full" />
+        {/* Subtle Depth Shadow */}
+        <div className="absolute -inset-2 bg-black/20 blur-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10 rounded-full" />
       </motion.a>
     </motion.div>
   );
