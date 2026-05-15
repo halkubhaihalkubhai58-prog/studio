@@ -22,7 +22,7 @@ export function BioMetaGenerator({ onGenerate }: { onGenerate: (data: GenerateBi
           { name: "ANDROID HACKING COURSE", url: "https://your-course-link.com" },
           { name: "TELEGRAM CHANNEL", url: "https://t.me/Davil_8808" },
           { name: "LINKEDIN", url: "https://linkedin.com/in/shankar" },
-          { name: "WEBSITE", url: "https://yourwebsite.com" },
+          { name: "GMAIL", url: "mailto:sk3255943@gmail.com" },
           { name: "WHATSAPP", url: "https://wa.me/918810723992" }
         ]
       });

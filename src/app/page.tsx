@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Send, Linkedin, Globe, MessageCircle } from 'lucide-react';
+import { GraduationCap, Send, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { BioHeader } from '@/components/bio-header';
 import { LinkCard } from '@/components/link-card';
 import { CyberBackground } from '@/components/cyber-background';
@@ -60,10 +60,10 @@ export default function Home() {
             delay={0.6}
           />
           <LinkCard
-            name="WEBSITE"
-            subtitle="YOURWEBSITE.COM"
-            url="https://yourwebsite.com"
-            icon={<Globe />}
+            name="GMAIL"
+            subtitle="TAP TO EMAIL"
+            url="mailto:sk3255943@gmail.com"
+            icon={<Mail />}
             delay={0.8}
           />
           <LinkCard
