@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 
 export function CyberBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -15,45 +16,59 @@ export function CyberBackground() {
 
     let animationFrameId: number;
     let particles: Particle[] = [];
-    const particleCount = 25;
-
+    
     class Particle {
       x: number;
       y: number;
+      baseX: number;
+      baseY: number;
       size: number;
-      speedX: number;
-      speedY: number;
-      opacity: number;
-      hue: number;
+      density: number;
+      color: string;
 
-      constructor() {
-        this.x = Math.random() * canvas!.width;
-        this.y = Math.random() * canvas!.height;
-        this.size = Math.random() * 2 + 1;
-        this.speedX = (Math.random() - 0.5) * 0.2;
-        this.speedY = (Math.random() - 0.5) * 0.2;
-        this.opacity = Math.random() * 0.3 + 0.1;
-        this.hue = 162;
-      }
-
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        if (this.x > canvas!.width) this.x = 0;
-        else if (this.x < 0) this.x = canvas!.width;
-        if (this.y > canvas!.height) this.y = 0;
-        else if (this.y < 0) this.y = canvas!.height;
+      constructor(x: number, y: number) {
+        this.x = x;
+        this.y = y;
+        this.baseX = x;
+        this.baseY = y;
+        this.size = Math.random() * 2 + 0.5;
+        this.density = (Math.random() * 30) + 5;
+        this.color = `rgba(0, 255, 160, ${Math.random() * 0.3 + 0.1})`;
       }
 
       draw() {
         if (!ctx) return;
+        ctx.fillStyle = this.color;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${this.hue}, 100%, 45%, ${this.opacity})`;
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = `hsla(${this.hue}, 100%, 45%, 0.5)`;
+        ctx.closePath();
         ctx.fill();
+      }
+
+      update() {
+        const dx = mouseRef.current.x - this.x;
+        const dy = mouseRef.current.y - this.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const forceDirectionX = dx / distance;
+        const forceDirectionY = dy / distance;
+        const maxDistance = 150;
+        const force = (maxDistance - distance) / maxDistance;
+        const directionX = forceDirectionX * force * this.density;
+        const directionY = forceDirectionY * force * this.density;
+
+        if (distance < maxDistance) {
+          this.x -= directionX;
+          this.y -= directionY;
+        } else {
+          if (this.x !== this.baseX) {
+            const dx = this.x - this.baseX;
+            this.x -= dx / 20;
+          }
+          if (this.y !== this.baseY) {
+            const dy = this.y - this.baseY;
+            this.y -= dy / 20;
+          }
+        }
       }
     }
 
@@ -61,13 +76,34 @@ export function CyberBackground() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       particles = [];
-      for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
+      const numberOfParticles = (canvas.width * canvas.height) / 8000;
+      for (let i = 0; i < numberOfParticles; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        particles.push(new Particle(x, y));
       }
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Draw neural connections
+      ctx.strokeStyle = 'rgba(0, 255, 160, 0.05)';
+      ctx.lineWidth = 0.5;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 100) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
       particles.forEach(p => {
         p.update();
         p.draw();
@@ -78,50 +114,48 @@ export function CyberBackground() {
     init();
     animate();
 
-    const handleResize = () => {
-      init();
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseRef.current = { x: e.clientX, y: e.clientY };
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('resize', init);
+
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', init);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
-    <div className="fixed inset-0 z-0 bg-[#020202] overflow-hidden">
-      {/* Luxury Aurora Lights */}
+    <div className="fixed inset-0 z-0 bg-[#010103] overflow-hidden pointer-events-none">
+      {/* Volumetric AI Core Glow */}
       <motion.div 
         animate={{ 
-          scale: [1, 1.1, 1],
-          opacity: [0.3, 0.4, 0.3],
-          x: [-20, 20, -20],
-          y: [-10, 10, -10]
+          scale: [1, 1.3, 1],
+          opacity: [0.2, 0.4, 0.2],
         }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-primary/20 blur-[150px] rounded-full pointer-events-none"
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-[-10%] left-[20%] w-[60vw] h-[60vw] bg-primary/10 blur-[200px] rounded-full"
       />
       <motion.div 
         animate={{ 
           scale: [1.2, 1, 1.2],
-          opacity: [0.2, 0.3, 0.2],
-          x: [20, -20, 20],
-          y: [10, -10, 10]
+          opacity: [0.1, 0.3, 0.1],
         }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="absolute -bottom-[20%] -right-[10%] w-[70%] h-[70%] bg-primary/10 blur-[180px] rounded-full pointer-events-none"
+        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-[-10%] right-[10%] w-[50vw] h-[50vw] bg-accent/10 blur-[200px] rounded-full"
       />
 
-      {/* Bokeh Canvas Layer */}
-      <canvas ref={canvasRef} className="absolute inset-0 opacity-60 mix-blend-screen pointer-events-none" />
+      <canvas ref={canvasRef} className="absolute inset-0 opacity-40 mix-blend-screen" />
       
-      {/* Premium Texture & Depth */}
-      <div className="absolute inset-0 bg-aurora-bg pointer-events-none" />
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] pointer-events-none mix-blend-overlay" />
+      {/* Luxury Atmospheric Depth */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#010103]/50 to-[#010103]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,transparent_0%,rgba(1,1,3,0.8)_100%)]" />
       
-      {/* Vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.6)_100%)] pointer-events-none" />
+      {/* Dynamic Scanline & Noise Layer */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
     </div>
   );
 }
