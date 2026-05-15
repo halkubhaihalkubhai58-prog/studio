@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -49,7 +48,7 @@ export default function Home() {
           <LinkCard
             name="TELEGRAM CHANNEL"
             subtitle="JOIN FOR FREE TIPS"
-            url="https://t.me/shankarcreates"
+            url="https://t.me/Davil_8808"
             icon={<Send />}
             delay={0.4}
           />
