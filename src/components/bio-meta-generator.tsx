@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -16,26 +15,28 @@ export function BioMetaGenerator({ onGenerate }: { onGenerate: (data: GenerateBi
     setLoading(true);
     try {
       const result = await generateBioDescriptions({
-        persona: "tech enthusiast, hacker aesthetic, minimal premium UI, creator of digital content",
+        persona: "Android hacking expert, cybersecurity mentor, tech influencer, dark cyberpunk aesthetic",
         maxSubtitleLength: 40,
-        maxDescriptionLength: 60,
+        maxDescriptionLength: 50,
         links: [
+          { name: "ANDROID HACKING COURSE", url: "https://your-course-link.com" },
           { name: "TELEGRAM CHANNEL", url: "https://t.me/shankarcreates" },
-          { name: "INSTAGRAM", url: "https://instagram.com/shankar.creates.in" },
-          { name: "YOUTUBE", url: "https://youtube.com/@shankarcreates" }
+          { name: "LINKEDIN", url: "https://linkedin.com/in/shankar" },
+          { name: "WEBSITE", url: "https://yourwebsite.com" },
+          { name: "WHATSAPP", url: "https://wa.me/91" }
         ]
       });
       onGenerate(result);
       toast({
-        title: "Bio Meta Optimized",
-        description: "Your bio has been updated with AI-generated taglines.",
+        title: "Interface Optimized",
+        description: "AI has recalibrated your bio meta-data.",
       });
     } catch (error) {
       console.error(error);
       toast({
         variant: "destructive",
-        title: "Generation Failed",
-        description: "Couldn't reach the AI meta-generator. Try again later.",
+        title: "Sync Failed",
+        description: "Unable to establish neural link with the AI generator.",
       });
     } finally {
       setLoading(false);
@@ -43,19 +44,19 @@ export function BioMetaGenerator({ onGenerate }: { onGenerate: (data: GenerateBi
   };
 
   return (
-    <div className="mt-8 flex justify-center">
+    <div className="mt-12 flex justify-center">
       <Button
         onClick={handleGenerate}
         disabled={loading}
         variant="ghost"
-        className="text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-primary hover:bg-white/5 transition-all group border border-white/5 rounded-full px-6"
+        className="text-[10px] uppercase tracking-[0.2em] text-white/20 hover:text-primary hover:bg-transparent transition-all group border-none"
       >
         {loading ? (
           <Loader2 className="mr-2 h-3 w-3 animate-spin" />
         ) : (
-          <Sparkles className="mr-2 h-3 w-3 group-hover:text-primary" />
+          <Sparkles className="mr-2 h-3 w-3 group-hover:animate-pulse text-primary/40 group-hover:text-primary" />
         )}
-        {loading ? "Optimizing..." : "Smart-Bio Meta Optimize"}
+        {loading ? "Recalibrating..." : "AI Meta Sync"}
       </Button>
     </div>
   );

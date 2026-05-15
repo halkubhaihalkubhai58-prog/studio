@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -10,54 +9,49 @@ interface BioHeaderProps {
   subtitle?: string;
 }
 
-export function BioHeader({ subtitle = "Explore My Links" }: BioHeaderProps) {
+export function BioHeader({ subtitle = "Explore Our Links" }: BioHeaderProps) {
   const profileImg = PlaceHolderImages.find(img => img.id === 'profile-logo');
 
   return (
-    <div className="flex flex-col items-center text-center pt-8 pb-10 space-y-6">
-      <motion.div
-        initial={{ scale: 0, rotate: -180 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ 
-          type: "spring", 
-          stiffness: 260, 
-          damping: 20,
-          delay: 0.2
-        }}
-        className="relative"
-      >
-        <div className="absolute -inset-1 bg-gradient-to-r from-primary via-secondary to-primary rounded-full animate-spin-slow blur-sm opacity-50" />
-        <div className="relative w-28 h-28 rounded-full border-2 border-white/20 overflow-hidden bg-muted">
+    <div className="flex flex-col items-center text-center space-y-4">
+      <div className="relative">
+        {/* Animated pulsing ring */}
+        <div className="absolute -inset-1 rounded-full border border-primary/40 animate-pulse-ring" />
+        
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="relative w-20 h-20 rounded-full border-2 border-primary overflow-hidden bg-muted shadow-[0_0_15px_rgba(0,229,160,0.3)]"
+        >
           <Image
             src={profileImg?.imageUrl || "https://picsum.photos/seed/shankar/400/400"}
-            alt="Shankar"
+            alt="Shankar Kumar"
             fill
-            className="object-cover"
-            data-ai-hint="hacker profile"
+            className="object-cover object-top"
+            data-ai-hint="shankar profile"
           />
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
-      <div className="space-y-2">
+      <div className="space-y-1 mt-2">
         <motion.h1 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="text-2xl md:text-3xl font-black tracking-tight text-white uppercase italic"
+          transition={{ delay: 0.3 }}
+          className="text-xl font-bold tracking-[3px] text-white uppercase"
         >
-          shankar<span className="text-primary">.creates</span>.in
+          SHANKAR KUMAR
         </motion.h1>
         
-        <motion.div
+        <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10"
+          transition={{ delay: 0.5 }}
+          className="text-[13px] font-medium text-white/45 tracking-wider font-rajdhani"
         >
-          <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest">
-            {subtitle}
-          </p>
-        </motion.div>
+          {subtitle}
+        </motion.p>
       </div>
     </div>
   );

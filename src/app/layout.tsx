@@ -1,10 +1,9 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'HexPulse | @shankar.creates.in',
-  description: 'Premium Link-in-Bio for shankar creates',
+  title: 'Shankar Kumar | Links',
+  description: 'Android Hacking Expert & Content Creator',
 };
 
 export default function RootLayout({
@@ -17,9 +16,9 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased selection:bg-primary selection:text-white">
+      <body className="antialiased selection:bg-primary selection:text-black">
         {children}
       </body>
     </html>

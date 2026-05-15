@@ -1,57 +1,56 @@
-
 "use client";
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 interface LinkCardProps {
   name: string;
+  subtitle: string;
   url: string;
   icon: React.ReactNode;
   delay?: number;
 }
 
-export function LinkCard({ name, url, icon, delay = 0 }: LinkCardProps) {
+export function LinkCard({ name, subtitle, url, icon, delay = 0 }: LinkCardProps) {
   return (
     <motion.a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 20, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ 
-        duration: 0.5, 
+        duration: 0.4, 
         delay: delay,
-        type: "spring",
-        stiffness: 100 
       }}
       whileHover={{ 
-        scale: 1.02, 
-        transition: { duration: 0.2 } 
-      }}
-      whileTap={{ 
-        scale: 0.98,
-        transition: { duration: 0.1 } 
+        y: -2,
       }}
       className="group relative w-full block"
     >
-      <div className="glass-card p-4 rounded-2xl flex items-center justify-between transition-all duration-300 group-hover:border-primary/50 group-hover:neon-border">
-        <div className="flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-white/5 text-primary group-hover:text-secondary group-hover:bg-white/10 transition-colors shadow-inner">
+      <div className="relative overflow-hidden bg-white/[0.03] border border-white/[0.08] p-3 rounded-xl flex items-center justify-between transition-all duration-300 group-hover:bg-white/[0.05] group-hover:border-primary/50 group-hover:shadow-[0_0_20px_rgba(0,229,160,0.15)]">
+        <div className="flex items-center gap-4 flex-1">
+          {/* Icon Box */}
+          <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-white/[0.05] text-primary transition-colors group-hover:bg-primary group-hover:text-black">
             {icon}
           </div>
-          <span className="text-lg font-bold tracking-wide text-white uppercase group-hover:neon-glow transition-all">
-            {name}
-          </span>
+          
+          {/* Text Content */}
+          <div className="flex flex-col text-left">
+            <span className="text-[15px] font-bold tracking-wide text-white font-rajdhani">
+              {name}
+            </span>
+            <span className="text-[11px] text-white/40 font-medium tracking-tight">
+              {subtitle}
+            </span>
+          </div>
         </div>
-        <div className="opacity-0 group-hover:opacity-100 transition-opacity text-primary">
-          <ExternalLink size={18} />
+
+        {/* Arrow */}
+        <div className="text-white/20 group-hover:text-primary transition-colors pr-2">
+          <ChevronRight size={18} />
         </div>
-        
-        {/* Glow corner elements */}
-        <div className="absolute -top-[1px] -left-[1px] w-4 h-4 border-t border-l border-primary/0 group-hover:border-primary transition-colors" />
-        <div className="absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b border-r border-primary/0 group-hover:border-primary transition-colors" />
       </div>
     </motion.a>
   );
