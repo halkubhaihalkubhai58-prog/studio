@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 40 30% 96%;
-    --foreground: 40 10% 20%;
-    --card: 0 0% 100%;
-    --card-foreground: 40 10% 20%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 40 10% 20%;
-    --primary: 155 15% 45%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 155 100% 45%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 35 25% 90%;
-    --secondary-foreground: 40 10% 20%;
-    --muted: 35 15% 92%;
-    --muted-foreground: 40 10% 45%;
-    --accent: 35 30% 75%;
-    --accent-foreground: 40 10% 20%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 155 100% 45%;
+    --accent-foreground: 0 0% 0%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 35 15% 85%;
-    --input: 35 15% 85%;
-    --ring: 155 15% 45%;
-    --radius: 3rem;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 155 100% 45%;
+    --radius: 1rem;
   }
 }
 
@@ -43,7 +43,7 @@
 
 @layer utilities {
   .luxury-glass {
-    @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-[0_20px_60px_rgba(155,175,165,0.1)];
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)];
   }
 
   .silver-reflection {
@@ -58,13 +58,13 @@
     background: linear-gradient(
       120deg,
       transparent 35%,
-      rgba(255, 255, 255, 0.4) 45%,
-      rgba(255, 255, 255, 0.6) 50%,
-      rgba(255, 255, 255, 0.4) 55%,
+      rgba(255, 255, 255, 0.1) 45%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.1) 55%,
       transparent 65%
     );
     transform: rotate(25deg);
-    animation: luxury-shimmer 15s infinite linear;
+    animation: luxury-shimmer 10s infinite linear;
     pointer-events: none;
   }
 }
@@ -74,11 +74,11 @@
   100% { transform: translateX(100%) rotate(25deg); }
 }
 
-@keyframes float-luxury {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(0.1deg); }
+.animate-materialize {
+  animation: materialize 2s cubic-bezier(0.2, 0, 0.2, 1) forwards;
 }
 
-.animate-float-luxury {
-  animation: float-luxury 15s infinite ease-in-out;
+@keyframes materialize {
+  0% { opacity: 0; filter: blur(20px); transform: scale(0.95); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
 }

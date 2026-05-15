@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Serenity Spa | Wellness & Beauty',
-  description: 'Your sanctuary for tranquility and revitalization.',
+  title: 'Shankar Kumar | Cyber Portfolio',
+  description: 'Android Hacking Expert & Tech Influencer',
 };
 
 export default function RootLayout({

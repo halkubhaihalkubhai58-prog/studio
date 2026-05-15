@@ -2,63 +2,63 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Leaf, Calendar, Sparkles, ShoppingBag, MapPin } from 'lucide-react';
+import { GraduationCap, Send, Linkedin, Globe, MessageCircle } from 'lucide-react';
 import { BioHeader } from '@/components/bio-header';
 import { LinkCard } from '@/components/link-card';
-import { AtmosphericBackground } from '@/components/atmospheric-background';
+import { CyberBackground } from '@/components/cyber-background';
 import { Toaster } from '@/components/ui/toaster';
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative overflow-hidden flex justify-center bg-background">
+    <main className="min-h-screen relative overflow-hidden flex justify-center bg-black">
       <Toaster />
-      <AtmosphericBackground />
+      <CyberBackground />
 
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 2, ease: [0.2, 0, 0.2, 1] }}
-        className="relative z-10 w-full max-w-[480px] px-6 pt-24 pb-20 flex flex-col items-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5 }}
+        className="relative z-10 w-full max-w-[480px] px-6 pt-20 pb-20 flex flex-col items-center"
       >
         <BioHeader 
-          name="SERENITY SPA"
-          subtitle="A HAVEN OF TRANQUILITY" 
+          name="SHANKAR KUMAR"
+          subtitle="EXPLORE OUR LINKS" 
         />
 
-        <div className="flex flex-col gap-6 mt-16 w-full relative">
+        <div className="flex flex-col gap-5 mt-16 w-full relative">
           <LinkCard
-            name="BOOK AN APPOINTMENT"
-            subtitle="SCHEDULE YOUR ESCAPE"
-            url="#"
-            icon={<Calendar />}
+            name="ANDROID HACKING COURSE"
+            subtitle="BUY NOW"
+            url="https://your-course-link.com"
+            icon={<GraduationCap />}
             delay={0.2}
           />
           <LinkCard
-            name="FACIAL TREATMENTS"
-            subtitle="REVITALIZE YOUR RADIANCE"
-            url="#"
-            icon={<Sparkles />}
+            name="TELEGRAM CHANNEL"
+            subtitle="JOIN FOR FREE TIPS"
+            url="https://t.me/shankarcreates"
+            icon={<Send />}
             delay={0.4}
           />
           <LinkCard
-            name="WELLNESS PACKAGES"
-            subtitle="CURATED SESSIONS"
-            url="#"
-            icon={<Leaf />}
+            name="LINKEDIN"
+            subtitle="CONNECT PROFESSIONALLY"
+            url="https://linkedin.com/in/shankar"
+            icon={<Linkedin />}
             delay={0.6}
           />
           <LinkCard
-            name="SHOP SIGNATURE OILS"
-            subtitle="LUXURY AT HOME"
-            url="#"
-            icon={<ShoppingBag />}
+            name="WEBSITE"
+            subtitle="YOURWEBSITE.COM"
+            url="https://yourwebsite.com"
+            icon={<Globe />}
             delay={0.8}
           />
           <LinkCard
-            name="OUR SANCTUARY"
-            subtitle="FIND US IN LONDON"
-            url="#"
-            icon={<MapPin />}
+            name="WHATSAPP CHANNEL"
+            subtitle="UPDATES & SUPPORT"
+            url="https://wa.me/91"
+            icon={<MessageCircle />}
             delay={1.0}
           />
         </div>
@@ -66,11 +66,11 @@ export default function Home() {
         <footer className="mt-24 text-center">
           <motion.p 
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.4 }}
+            animate={{ opacity: 0.3 }}
             transition={{ delay: 2 }}
-            className="text-[10px] text-foreground tracking-[0.5em] uppercase font-light"
+            className="text-[10px] text-white tracking-[0.5em] uppercase font-light"
           >
-            © Serenity Spa // Est. 2024
+            © Shankar Kumar // 2024
           </motion.p>
         </footer>
       </motion.div>
