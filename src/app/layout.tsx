@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Shankar Kumar | Links',
-  description: 'Android Hacking Expert & Content Creator',
+  title: 'Serenity Spa | Wellness & Beauty',
+  description: 'Your sanctuary for tranquility and revitalization.',
 };
 
 export default function RootLayout({
@@ -18,7 +18,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet" />
       </head>
-      <body className="antialiased selection:bg-primary selection:text-black">
+      <body className="antialiased">
         {children}
       </body>
     </html>

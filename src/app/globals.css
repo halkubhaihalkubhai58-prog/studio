@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
-    --card: 0 0% 3%;
-    --card-foreground: 0 0% 100%;
-    --popover: 0 0% 2%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 160 84% 45%;
-    --primary-foreground: 160 84% 5%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 8%;
-    --muted-foreground: 0 0% 60%;
-    --accent: 210 10% 80%;
-    --accent-foreground: 0 0% 5%;
+    --background: 40 30% 96%;
+    --foreground: 40 10% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 40 10% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 40 10% 20%;
+    --primary: 155 15% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 35 25% 90%;
+    --secondary-foreground: 40 10% 20%;
+    --muted: 35 15% 92%;
+    --muted-foreground: 40 10% 45%;
+    --accent: 35 30% 75%;
+    --accent-foreground: 40 10% 20%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 10%;
-    --input: 0 0% 8%;
-    --ring: 160 84% 45%;
-    --radius: 2.5rem;
+    --border: 35 15% 85%;
+    --input: 35 15% 85%;
+    --ring: 155 15% 45%;
+    --radius: 3rem;
   }
 }
 
@@ -32,18 +32,18 @@
     @apply border-border;
   }
   body {
-    @apply bg-black text-white overflow-x-hidden selection:bg-primary/30 selection:text-white;
+    @apply bg-background text-foreground overflow-x-hidden selection:bg-primary/20;
     font-family: 'Rajdhani', sans-serif;
   }
   h1, h2, h3 {
     font-family: 'Orbitron', sans-serif;
+    @apply tracking-widest uppercase;
   }
 }
 
 @layer utilities {
   .luxury-glass {
-    @apply bg-white/[0.02] backdrop-blur-[60px] border border-white/[0.05] shadow-[0_40px_100px_rgba(0,0,0,0.8)];
-    background-image: linear-gradient(165deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+    @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-[0_20px_60px_rgba(155,175,165,0.1)];
   }
 
   .silver-reflection {
@@ -58,22 +58,14 @@
     background: linear-gradient(
       120deg,
       transparent 35%,
-      rgba(255, 255, 255, 0.03) 45%,
-      rgba(255, 255, 255, 0.07) 50%,
-      rgba(255, 255, 255, 0.03) 55%,
+      rgba(255, 255, 255, 0.4) 45%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0.4) 55%,
       transparent 65%
     );
     transform: rotate(25deg);
     animation: luxury-shimmer 15s infinite linear;
     pointer-events: none;
-  }
-
-  .emerald-glow {
-    filter: drop-shadow(0 0 30px hsl(var(--primary) / 0.25));
-  }
-
-  .perspective-container {
-    perspective: 3000px;
   }
 }
 
@@ -84,9 +76,9 @@
 
 @keyframes float-luxury {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-25px) rotate(0.3deg); }
+  50% { transform: translateY(-15px) rotate(0.1deg); }
 }
 
 .animate-float-luxury {
-  animation: float-luxury 20s infinite ease-in-out;
+  animation: float-luxury 15s infinite ease-in-out;
 }

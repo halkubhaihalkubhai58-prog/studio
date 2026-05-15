@@ -1,10 +1,10 @@
 {
   "placeholderImages": [
     {
-      "id": "profile-logo",
-      "description": "Premium profile logo for shankar creates",
-      "imageUrl": "https://picsum.photos/seed/shankar-hacker/400/400",
-      "imageHint": "cyberpunk hacker"
+      "id": "spa-hero",
+      "description": "Premium spa flowers and stones",
+      "imageUrl": "https://picsum.photos/seed/spa-serenity/400/400",
+      "imageHint": "spa flowers"
     }
   ]
 }
