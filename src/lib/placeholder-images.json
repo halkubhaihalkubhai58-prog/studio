@@ -5,6 +5,12 @@
       "description": "Premium spa flowers and stones",
       "imageUrl": "https://picsum.photos/seed/spa-serenity/400/400",
       "imageHint": "spa flowers"
+    },
+    {
+      "id": "shankar-profile",
+      "description": "Shankar Kumar Profile Photo",
+      "imageUrl": "https://picsum.photos/seed/shankar-hacker-style/400/600",
+      "imageHint": "man beard sunglasses"
     }
   ]
 }
