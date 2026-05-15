@@ -23,7 +23,7 @@ export function BioMetaGenerator({ onGenerate }: { onGenerate: (data: GenerateBi
           { name: "TELEGRAM CHANNEL", url: "https://t.me/shankarcreates" },
           { name: "LINKEDIN", url: "https://linkedin.com/in/shankar" },
           { name: "WEBSITE", url: "https://yourwebsite.com" },
-          { name: "WHATSAPP", url: "https://wa.me/91" }
+          { name: "WHATSAPP", url: "https://wa.me/918810723992" }
         ]
       });
       onGenerate(result);

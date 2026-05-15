@@ -7,6 +7,7 @@ import { BioHeader } from '@/components/bio-header';
 import { LinkCard } from '@/components/link-card';
 import { CyberBackground } from '@/components/cyber-background';
 import { Toaster } from '@/components/ui/toaster';
+import { BioMetaGenerator } from '@/components/bio-meta-generator';
 
 export default function Home() {
   return (
@@ -68,11 +69,13 @@ export default function Home() {
           <LinkCard
             name="WHATSAPP CHANNEL"
             subtitle="UPDATES & SUPPORT"
-            url="https://wa.me/91"
+            url="https://wa.me/918810723992"
             icon={<MessageCircle />}
             delay={1.0}
           />
         </div>
+
+        <BioMetaGenerator onGenerate={(data) => console.log('AI Sync:', data)} />
 
         <footer className="mt-24 text-center">
           <motion.p 
