@@ -1,9 +1,27 @@
+
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 
 export function AtmosphericBackground() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const particles = useMemo(() => {
+    return [...Array(20)].map((_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      scale: Math.random() * 0.5 + 0.5,
+      duration: Math.random() * 20 + 20,
+      delay: Math.random() * 10,
+    }));
+  }, []);
+
   return (
     <div className="fixed inset-0 z-0 bg-background overflow-hidden pointer-events-none">
       {/* Soft Ethereal Glows */}
@@ -31,24 +49,24 @@ export function AtmosphericBackground() {
 
       {/* Subtle Floating Dust */}
       <div className="absolute inset-0">
-        {[...Array(20)].map((_, i) => (
+        {mounted && particles.map((p) => (
           <motion.div
-            key={i}
+            key={p.id}
             initial={{ 
-              x: Math.random() * 100 + "%", 
-              y: Math.random() * 100 + "%",
-              scale: Math.random() * 0.5 + 0.5,
+              x: p.x + "%", 
+              y: p.y + "%",
+              scale: p.scale,
               opacity: 0
             }}
             animate={{ 
-              y: [null, Math.random() * 100 + "%"],
+              y: [null, "100%"],
               opacity: [0, 0.2, 0]
             }}
             transition={{ 
-              duration: Math.random() * 20 + 20, 
+              duration: p.duration, 
               repeat: Infinity, 
               ease: "linear",
-              delay: Math.random() * 10
+              delay: p.delay
             }}
             className="absolute w-1 h-1 bg-primary/20 rounded-full blur-[2px]"
           />

@@ -1,10 +1,29 @@
 
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 
 export function CyberBackground() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Generate random particle data only once on mount to prevent hydration mismatch
+  const particles = useMemo(() => {
+    return [...Array(40)].map((_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      scale: Math.random() * 0.5 + 0.5,
+      duration: Math.random() * 20 + 20,
+      delay: Math.random() * 10,
+      opacity: Math.random() * 0.4 + 0.1,
+    }));
+  }, []);
+
   return (
     <div className="fixed inset-0 z-0 bg-black overflow-hidden pointer-events-none">
       {/* Infinite Atmospheric Depth */}
@@ -41,24 +60,24 @@ export function CyberBackground() {
 
       {/* Floating Volumetric Particles */}
       <div className="absolute inset-0">
-        {[...Array(40)].map((_, i) => (
+        {mounted && particles.map((p) => (
           <motion.div
-            key={i}
+            key={p.id}
             initial={{ 
-              x: Math.random() * 100 + "%", 
-              y: Math.random() * 100 + "%",
-              scale: Math.random() * 0.5 + 0.5,
+              x: p.x + "%", 
+              y: p.y + "%",
+              scale: p.scale,
               opacity: 0
             }}
             animate={{ 
-              y: [null, Math.random() * 100 + "%"],
-              opacity: [0, Math.random() * 0.4 + 0.1, 0]
+              y: [null, "100%"],
+              opacity: [0, p.opacity, 0]
             }}
             transition={{ 
-              duration: Math.random() * 20 + 20, 
+              duration: p.duration, 
               repeat: Infinity, 
               ease: "linear",
-              delay: Math.random() * 10
+              delay: p.delay
             }}
             className="absolute w-[2px] h-[2px] bg-white rounded-full blur-[1px]"
           />
