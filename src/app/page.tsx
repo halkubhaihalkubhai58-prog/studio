@@ -58,7 +58,7 @@ export default function Home() {
           />
           <LinkCard
             name="TELEGRAM MASSAGE"
-            subtitle="JOIN FOR FREE TIPS"
+            subtitle="TAP To MASSAGE"
             url="https://t.me/Davil_8808"
             icon={<Send />}
             delay={0.4}
