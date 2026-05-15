@@ -16,14 +16,13 @@
     --secondary-foreground: 0 0% 100%;
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 65%;
-    --accent: 155 100% 45%;
-    --accent-foreground: 0 0% 0%;
+    --accent: 0 100% 50%; /* Blood Red */
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 15%;
     --input: 0 0% 15%;
     --ring: 155 100% 45%;
-    --radius: 1rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -37,13 +36,39 @@
   }
   h1, h2, h3 {
     font-family: 'Orbitron', sans-serif;
-    @apply tracking-widest uppercase;
+    @apply tracking-[0.3em] uppercase;
   }
 }
 
 @layer utilities {
   .luxury-glass {
-    @apply bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)];
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)];
+  }
+
+  .khatarnak-border {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .khatarnak-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      45deg,
+      #00ff9d,
+      #ff0000,
+      #9d00ff,
+      #00ff9d
+    );
+    background-size: 400% 400%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spectral-flow 8s linear infinite;
+    opacity: 0.3;
   }
 
   .silver-reflection {
@@ -58,9 +83,9 @@
     background: linear-gradient(
       120deg,
       transparent 35%,
-      rgba(255, 255, 255, 0.1) 45%,
-      rgba(255, 255, 255, 0.2) 50%,
-      rgba(255, 255, 255, 0.1) 55%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0.05) 55%,
       transparent 65%
     );
     transform: rotate(25deg);
@@ -69,16 +94,22 @@
   }
 }
 
+@keyframes spectral-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 @keyframes luxury-shimmer {
   0% { transform: translateX(-100%) rotate(25deg); }
   100% { transform: translateX(100%) rotate(25deg); }
 }
 
 .animate-materialize {
-  animation: materialize 2s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+  animation: materialize 1.5s cubic-bezier(0.2, 0, 0.2, 1) forwards;
 }
 
 @keyframes materialize {
-  0% { opacity: 0; filter: blur(20px); transform: scale(0.95); }
-  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+  0% { opacity: 0; filter: blur(30px) brightness(0); transform: scale(0.9); }
+  100% { opacity: 1; filter: blur(0) brightness(1); transform: scale(1); }
 }
