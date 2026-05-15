@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -24,62 +23,63 @@ export default function Home() {
   return (
     <main className="min-h-screen relative overflow-hidden flex justify-center bg-black">
       <Toaster />
+      <div className="scanning-line" />
       <CyberBackground />
       
-      {/* Soft Neon Entrance Glow Effect */}
+      {/* Soft Neural Entrance Glow Effect */}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: [0, 0.15, 0] }}
-        transition={{ duration: 2.5, times: [0, 0.5, 1], ease: "easeOut" }}
-        className="fixed inset-0 z-0 bg-primary/20 blur-[150px] rounded-full pointer-events-none"
+        animate={{ opacity: [0, 0.2, 0] }}
+        transition={{ duration: 3, times: [0, 0.5, 1], ease: "easeOut" }}
+        className="fixed inset-0 z-0 bg-primary/20 blur-[180px] rounded-full pointer-events-none"
       />
 
       <motion.div 
-        initial={{ opacity: 0, y: 15, scale: 0.98, filter: 'blur(10px)' }}
+        initial={{ opacity: 0, y: 30, scale: 0.95, filter: 'blur(15px)' }}
         animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
         transition={{ 
-          duration: 1.5, 
+          duration: 1.8, 
           ease: [0.23, 1, 0.32, 1]
         }}
         className="relative z-10 w-full max-w-[480px] px-6 pt-20 pb-20 flex flex-col items-center"
       >
         <BioHeader 
           name="SHANKAR KUMAR"
-          subtitle="EXPLORE OUR LINKS" 
+          subtitle="Neural Link Established" 
         />
 
-        <div className="flex flex-col gap-5 mt-16 w-full relative">
+        <div className="flex flex-col gap-6 mt-16 w-full relative">
           <LinkCard
             name="TIKTOK ID"
-            subtitle="FOLLOW ME"
+            subtitle="HACKER VIBE"
             url="https://www.tiktok.com/@shankarrs57?_r=1&_t=ZS-96OL1scfgPv"
             icon={<TiktokIcon />}
             delay={0.2}
           />
           <LinkCard
             name="TELEGRAM MASSAGE"
-            subtitle="TAP To MASSAGE"
+            subtitle="DIRECT ACCESS"
             url="https://t.me/Davil_8808"
             icon={<Send />}
             delay={0.4}
           />
           <LinkCard
             name="FACEBOOK"
-            subtitle="CONNECT WITH ME"
+            subtitle="CONNECT NETWORK"
             url="https://www.facebook.com/share/19ujmcuSFq/"
             icon={<Facebook />}
             delay={0.6}
           />
           <LinkCard
             name="GMAIL"
-            subtitle="TAP TO EMAIL"
+            subtitle="ENCRYPTED MAIL"
             url="mailto:sk3255943@gmail.com"
             icon={<Mail />}
             delay={0.8}
           />
           <LinkCard
             name="WHATSAPP"
-            subtitle="TAP TO MESSAGE"
+            subtitle="SECURE CHAT"
             url="https://wa.me/918810723992"
             icon={<MessageCircle />}
             delay={1.0}
@@ -89,14 +89,17 @@ export default function Home() {
         <BioMetaGenerator onGenerate={(data) => console.log('AI Sync:', data)} />
 
         <footer className="mt-24 text-center">
-          <motion.p 
+          <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.3 }}
+            animate={{ opacity: 0.4 }}
             transition={{ delay: 2.5 }}
-            className="text-[10px] text-white tracking-[0.5em] uppercase font-light"
+            className="flex flex-col items-center gap-2"
           >
-            © Shankar Kumar // 2024
-          </motion.p>
+            <div className="h-[1px] w-20 bg-gradient-to-r from-transparent via-primary/50 to-transparent mb-4" />
+            <p className="text-[10px] text-white tracking-[0.8em] uppercase font-bold">
+              © SHANKAR KUMAR // TERMINAL 2024
+            </p>
+          </motion.div>
         </footer>
       </motion.div>
     </main>
