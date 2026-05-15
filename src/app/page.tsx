@@ -46,7 +46,7 @@ export default function Home() {
             delay={0.2}
           />
           <LinkCard
-            name="TELEGRAM CHANNEL"
+            name="TELEGRAM MASSAGE"
             subtitle="JOIN FOR FREE TIPS"
             url="https://t.me/Davil_8808"
             icon={<Send />}
