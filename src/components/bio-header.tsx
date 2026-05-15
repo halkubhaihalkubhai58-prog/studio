@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -22,14 +23,15 @@ export function BioHeader({ subtitle = "Explore Our Links" }: BioHeaderProps) {
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="relative w-20 h-20 rounded-full border-2 border-primary overflow-hidden bg-muted shadow-[0_0_15px_rgba(0,229,160,0.3)]"
+          className="relative w-24 h-24 rounded-full border-2 border-primary overflow-hidden bg-muted shadow-[0_0_20px_rgba(0,229,160,0.4)]"
         >
           <Image
-            src={profileImg?.imageUrl || "https://picsum.photos/seed/shankar/400/400"}
+            src={profileImg?.imageUrl || "https://picsum.photos/seed/shankar-hacker/400/400"}
             alt="Shankar Kumar"
-            fill
-            className="object-cover object-top"
-            data-ai-hint="shankar profile"
+            width={96}
+            height={96}
+            className="object-cover"
+            data-ai-hint="cyberpunk hacker"
           />
         </motion.div>
       </div>
@@ -39,7 +41,7 @@ export function BioHeader({ subtitle = "Explore Our Links" }: BioHeaderProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-xl font-bold tracking-[3px] text-white uppercase"
+          className="text-2xl font-bold tracking-[4px] text-white uppercase neon-glow"
         >
           SHANKAR KUMAR
         </motion.h1>
