@@ -22,7 +22,7 @@ export function BioMetaGenerator({ onGenerate }: { onGenerate: (data: GenerateBi
         links: [
           { name: "TIKTOK ID", url: "https://www.tiktok.com/@shankarrs57?_r=1&_t=ZS-96OL1scfgPv" },
           { name: "TELEGRAM MASSAGE", url: "https://t.me/Davil_8808" },
-          { name: "LINKEDIN", url: "https://linkedin.com/in/shankar" },
+          { name: "FACEBOOK", url: "https://www.facebook.com/share/19ujmcuSFq/" },
           { name: "GMAIL", url: "mailto:sk3255943@gmail.com" },
           { name: "WHATSAPP", url: "https://wa.me/918810723992" }
         ]

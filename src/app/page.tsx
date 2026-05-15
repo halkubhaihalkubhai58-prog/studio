@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Send, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { Send, Facebook, Mail, MessageCircle } from 'lucide-react';
 import { BioHeader } from '@/components/bio-header';
 import { LinkCard } from '@/components/link-card';
 import { CyberBackground } from '@/components/cyber-background';
@@ -64,10 +64,10 @@ export default function Home() {
             delay={0.4}
           />
           <LinkCard
-            name="LINKEDIN"
-            subtitle="CONNECT PROFESSIONALLY"
-            url="https://linkedin.com/in/shankar"
-            icon={<Linkedin />}
+            name="FACEBOOK"
+            subtitle="CONNECT WITH ME"
+            url="https://www.facebook.com/share/19ujmcuSFq/"
+            icon={<Facebook />}
             delay={0.6}
           />
           <LinkCard
