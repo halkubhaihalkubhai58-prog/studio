@@ -1,6 +1,7 @@
+
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 
@@ -51,6 +52,8 @@ export function LinkCard({ name, subtitle, url, icon, delay = 0 }: LinkCardProps
     >
       <a
         href={url}
+        target="_blank"
+        rel="noopener noreferrer"
         className="block w-full luxury-glass rounded-2xl p-4 silver-reflection transition-all duration-500 hover:border-primary/40 hover:bg-white/10"
       >
         <div className="flex items-center gap-5" style={{ transform: "translateZ(50px)" }}>
