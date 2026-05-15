@@ -55,7 +55,7 @@ export function LinkCard({ name, subtitle, url, icon, delay = 0 }: LinkCardProps
         <div className="ai-glass p-5 rounded-[2.5rem] flex items-center justify-between transition-all duration-1000 group-hover:border-primary/40">
           <div className="flex items-center gap-6 flex-1" style={{ transform: "translateZ(50px)" }}>
             {/* Holographic Icon Hub */}
-            <div className="w-16 h-16 flex items-center justify-center rounded-3xl bg-white/[0.02] text-primary relative overflow-hidden transition-all duration-700 group-hover:bg-primary group-hover:text-black group-hover:shadow-[0_0_30px_rgba(0,255,160,0.4)]">
+            <div className="w-16 h-16 flex items-center justify-center rounded-3xl bg-white/[0.02] text-primary relative overflow-hidden transition-all duration-700 group-hover:bg-primary group-hover:text-black group-hover:shadow-[0_0_30px_rgba(255,0,50,0.4)]">
               {React.cloneElement(icon as React.ReactElement, { size: 28, strokeWidth: 1.2 })}
               <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
